@@ -11,24 +11,35 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <style>
+  :root {
+    --page: #0f1117;
+    --card: #152026;
+    --line: #2a3b43;
+    --dim: #8ba1ab;
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { height: 100%; overflow: hidden; }
+  html { font-size: clamp(10px, min(1.9vh, 3.4vw), 17px); -webkit-text-size-adjust: 100%; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-    background: #0f1117;
+    background: var(--page);
     display: flex; justify-content: center; align-items: center;
-    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    padding:
+      calc(0.5rem + env(safe-area-inset-top, 0px))
+      calc(0.5rem + env(safe-area-inset-right, 0px))
+      calc(0.5rem + env(safe-area-inset-bottom, 0px))
+      calc(0.5rem + env(safe-area-inset-left, 0px));
   }
-  /* App container: full screen on phones, compact centered card on desktop */
+  /* Enclosing app box matching Voice Studio */
   .app {
     width: 100%; height: 100%;
     max-width: 480px; max-height: 760px;
     display: flex; flex-direction: column;
     gap: clamp(10px, 2.5vh, 20px);
-    padding: clamp(12px, 3vh, 24px) clamp(12px, 4vw, 20px);
-  }
-  @media (min-width: 520px) and (min-height: 600px) {
-    .app { background: #14161f; border: 0.5px solid #2e3248; border-radius: 16px; }
+    padding: clamp(12px, 3vh, 24px) clamp(12px, 4vw, 20px) 0.45rem;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 1.4rem;
   }
   #time-display {
     text-align: center; color: #e0e4f0; font-weight: 500;
@@ -52,7 +63,14 @@
     display: flex; justify-content: center; gap: 4px 14px; flex-wrap: wrap; flex: none;
     font-size: clamp(9px, 1.5vh, 11px); color: #4a5068;
   }
-  #credit { text-align: center; flex: none; font-size: clamp(8px, 1.3vh, 10px); color: #3a4058; letter-spacing: 0.03em; }
+  #credit.credit {
+    margin: auto 0 0;
+    padding: 0;
+    text-align: center;
+    color: var(--dim);
+    font: 500 0.75rem/1.2 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    letter-spacing: 0.01em;
+  }
 </style>
 </head>
 <body>
@@ -79,7 +97,7 @@
   </div>
 
   <div id="cycle-info"></div>
-  <div id="credit">Created by Azam | Built with Claude.ai</div>
+  <footer id="credit" class="credit">Created by Azam | Built with Claude.ai</footer>
 </div>
 
 <script>
